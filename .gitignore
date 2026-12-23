@@ -1,0 +1,70 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Environment & secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Cloudflare / Wrangler
+.wrangler/
+.mf/
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# Python (local research-engine)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local AI inputs, outputs & logs (large PDFs & local run artifacts)
+services/research-engine/inputs/*
+!services/research-engine/inputs/.gitkeep
+services/research-engine/outputs/*
+!services/research-engine/outputs/.gitkeep
+services/research-engine/logs/*
+!services/research-engine/logs/.gitkeep
+
+# Local DB backups
+backups/
+*.dump
+*.sql.gz
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor & OS
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Test coverage
+coverage/
+playwright-report/
+test-results/
