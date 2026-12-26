@@ -1,0 +1,41 @@
+{
+  "name": "ipo-compass",
+  "private": true,
+  "version": "0.1.0",
+  "description": "India-focused IPO research, financial intelligence, and reminder platform.",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "apps/web",
+    "apps/api"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev:web": "npm run build -w @ipo-compass/shared && npm run dev -w @ipo-compass/web",
+    "dev:api": "npm run build -w @ipo-compass/shared && npm run dev -w @ipo-compass/api",
+    "build:shared": "npm run build -w @ipo-compass/shared",
+    "build:web": "npm run build -w @ipo-compass/web",
+    "build:api": "npm run build -w @ipo-compass/api",
+    "build": "npm run build:shared && npm run build:web && npm run build:api",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces",
+    "test": "npm run build:shared && npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

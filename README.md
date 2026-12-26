@@ -2,8 +2,8 @@
 
 **An India-focused IPO research, financial intelligence, and reminder platform** built to help everyday investors understand an IPO clearly before deciding—without hype, GMP noise, or black-box scores.
 
-> **Current Status:** `Phase 0 Complete — Architecture & Documentation Blueprint`  
-> Application code has **not** started yet. Development proceeds strictly phase by phase with explicit approval between phases.
+> **Current Status:** `Phase 1 Complete — Project Foundation Ready`  
+> Monorepo scaffolding, frontend/backend foundations, shared utilities, linting, formatting, tests, and health-check connectivity are verified. Product pages and database integration have **not** started yet. Development proceeds strictly phase by phase with explicit approval between phases.
 
 > **Educational Disclaimer:** *IPO Compass is designed strictly as an educational, factual, and research-organization platform. It does not provide SEBI-registered investment advice, Apply/Avoid recommendations, guaranteed returns, or Grey Market Premium (GMP) tracking. Always read the official RHP and consult a SEBI-registered adviser before investing.*
 
@@ -86,6 +86,28 @@ IPO-COMPASS/
 ├── .env.example
 ├── .gitignore
 └── README.md
+```
+
+---
+
+## Local Development Commands (Phase 1 Foundation)
+
+```powershell
+# Install workspace dependencies (already installed once)
+npm install
+
+# Run frontend dev server (http://localhost:5173) — proxies /api/* to Worker
+npm run dev:web
+
+# Run Cloudflare Workers Hono API locally (http://127.0.0.1:8787)
+npm run dev:api
+
+# Run verification checks
+npm run typecheck
+npm run test
+npm run lint
+npm run format:check
+npm run build
 ```
 
 ---

@@ -72,3 +72,15 @@ Records every significant architectural, product, compliance, and infrastructure
 - **Status:** Accepted
 - **Decision:** Place all project files directly inside the cloned GitHub repository at `E:\IPO-Compass\IPO-COMPASS` rather than creating a new nested folder or initializing Git in `E:\IPO-Compass`.
 - **Why:** Workspace inspection showed `E:\IPO-Compass` is a non-Git parent directory containing the cloned empty Git repo `E:\IPO-Compass\IPO-COMPASS` (`origin: https://github.com/BhedaSagar/IPO-COMPASS.git`, branch `main`).
+
+## ADR-011 — Phase 1 Toolchain Pinning (TS 5.9, Vite 7, Tailwind v4, Pure Workers Runtime)
+- **Date:** 24 Dec 2026 (Phase 1)
+- **Status:** Accepted
+- **Decision:**
+  - Pin **TypeScript `^5.9.3`** (rather than `7.x`) for full compatibility with `typescript-eslint` (`<6.1.0`), Vite, Wrangler, and Zod.
+  - Use **React 19.2 + Vite 7 + Tailwind CSS v4 (`@tailwindcss/vite`) + Recharts 3 + Motion 12 + Zod 4 + Hono 4.11+ + Wrangler 4**.
+  - Upgrade **Vitest to `^5.1.2`** to eliminate transitive moderate/critical advisories present in Vitest `<=4.1.10`.
+  - Keep `apps/api/wrangler.toml` **without `nodejs_compat`** so accidental Node-only imports (such as Node `web-push`) fail immediately at build time and CPU footprint stays minimal.
+  - Keep `docs/` and `README.md` in `.prettierignore` to preserve clean Git diffs on documentation tables.
+- **Why:** Avoids bleeding-edge peer-dependency incompatibilities while maintaining `0` npm audit vulnerabilities and strict Web Standards compatibility on Cloudflare Workers.
+

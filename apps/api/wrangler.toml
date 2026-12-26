@@ -1,0 +1,12 @@
+name = "ipo-compass-api"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+ENVIRONMENT = "development"
+ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
+APP_NAME = "IPO Compass"
+
+# Phase 11 (Web Push Cron Trigger — UTC aligned to IST):
+# [triggers]
+# crons = ["0,30 * * * *"]

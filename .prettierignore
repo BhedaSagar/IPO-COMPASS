@@ -1,0 +1,14 @@
+node_modules
+dist
+build
+coverage
+.wrangler
+.mf
+*.tsbuildinfo
+package-lock.json
+docs
+README.md
+services/research-engine/inputs
+services/research-engine/outputs
+services/research-engine/logs
+backups
